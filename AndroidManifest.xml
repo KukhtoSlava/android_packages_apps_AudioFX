@@ -27,7 +27,7 @@
             android:appCategory="audio"
             android:hardwareAccelerated="true"
             android:name=".AudioFxApplication"
-            android:theme="@android:style/Theme.NoTitleBar">
+            android:theme="@style/AppThemeV2.NoActionBar">
         <activity
                 android:name=".activity.ActivityMusic"
                 android:theme="@style/AppThemeV2"
@@ -45,7 +45,7 @@
         </activity>
         <activity
                 android:name=".activity.ControlPanelPicker"
-                android:theme="@*android:style/Theme.Material.Dialog.Alert"
+                android:theme="@style/AppThemeV2.Dialog"
                 android:excludeFromRecents="true"/>
 
         <receiver android:name="Compatibility$Receiver"

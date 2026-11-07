@@ -6,11 +6,20 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <style name="AppThemeV2" parent="android:Theme.Material">
+    <style name="AppThemeV2.NoActionBar" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+    </style>
+
+    <style name="AppThemeV2" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:actionBarStyle">@style/ActionBar</item>
-        <item name="android:colorAccent">@color/white</item>
+        <item name="android:colorAccent">@color/highlight</item>
         <item name="android:popupTheme">@style/AppThemeV2.Popup</item>
         <item name="android:navigationBarColor">@color/knob_container_background</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
     </style>
 
     <style name="ActionBar" parent="android:Widget.Material.ActionBar.Solid">
@@ -20,7 +29,7 @@
     </style>
 
     <style name="AppThemeV2.ActionBar.TitleTextStyle" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/knob_text</item>
         <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="android:textStyle">bold</item>
@@ -35,5 +44,8 @@
         <item name="android:background">@drawable/popup_background</item>
         <item name="android:colorBackground">@android:color/transparent</item>
     </style>
+
+    <style name="AppThemeV2.Dialog"
+        parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert" />
 
 </resources>

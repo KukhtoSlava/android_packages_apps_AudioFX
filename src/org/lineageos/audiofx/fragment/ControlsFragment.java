@@ -7,6 +7,7 @@
 package org.lineageos.audiofx.fragment;
 
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.media.AudioDeviceInfo;
 import android.os.Bundle;
@@ -60,6 +61,7 @@ public class ControlsFragment extends AudioFxBaseFragment {
 
     @Override
     public void updateFragmentBackgroundColors(int color) {
+        color = controlAccent(color);
         if (mKnobContainer != null) {
             mKnobContainer.updateKnobHighlights(color);
         }
@@ -83,6 +85,23 @@ public class ControlsFragment extends AudioFxBaseFragment {
         }
     }
 
+    /**
+     * The preset colors are tuned for the dark knob panel. On the light panel some of
+     * them (dance, folk, classical) are too pale, so knob arcs and the switch track get
+     * a darker shade there. The equalizer area keeps the original color.
+     */
+    private int controlAccent(int color) {
+        final int nightMode = getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        if (nightMode == Configuration.UI_MODE_NIGHT_YES) {
+            return color;
+        }
+        final float[] hsv = new float[3];
+        Color.colorToHSV(color, hsv);
+        hsv[2] *= 0.68f;
+        return Color.HSVToColor(Color.alpha(color), hsv);
+    }
+
     private void updateSwitchColor(MaterialSwitch view, int color) {
         ColorStateList trackStates = new ColorStateList(
                 new int[][]{
@@ -93,7 +112,7 @@ public class ControlsFragment extends AudioFxBaseFragment {
                 new int[]{
                         color,
                         color,
-                        Color.GRAY
+                        getResources().getColor(R.color.radial_knob_arc_bg)
                 }
         );
 

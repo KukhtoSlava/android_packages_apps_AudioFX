@@ -6,7 +6,7 @@
      SPDX-License-Identifier: BSD-3-Clause
 -->
 <resources>
-    <color name="highlight">#cc8f8f8f</color>
+    <color name="highlight">@android:color/system_primary_light</color>
 
     <color name="white">#ffffffff</color>
 
@@ -24,8 +24,11 @@
     <color name="preset_electronic">#C862C5</color>
     <color name="preset_small_speakers">#CB629A</color>
     <color name="band_bar_color_selected">#ffffffff</color>
-    <color name="knob_container_background">#323437</color>
+    <color name="knob_container_background">@android:color/system_surface_container_light</color>
+    <color name="knob_text">@android:color/system_on_surface_light</color>
+    <color name="popup_background">@android:color/system_surface_container_high_light</color>
+    <!-- EQ area background when disabled: white bars and labels sit on it in both themes. -->
     <color name="disabled_eq">#ff6c6c6c</color>
-    <color name="radial_knob_arc_bg">#4e5052</color>
-    <color name="radial_knob_arc_bg_disabled">#6c6c6c</color>
+    <color name="radial_knob_arc_bg">@android:color/system_outline_variant_light</color>
+    <color name="radial_knob_arc_bg_disabled">@android:color/system_outline_light</color>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Dark status/navigation bar icons in the light theme (false in values-night). -->
+    <bool name="light_system_bars">true</bool>
+</resources>

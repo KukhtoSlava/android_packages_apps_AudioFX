@@ -21,6 +21,7 @@
             android:id="@+id/label"
             android:layout_height="22dp"
             android:layout_gravity="bottom|center_horizontal"
+            android:textColor="@color/knob_text"
             android:layout_width="wrap_content"/>
 
 </FrameLayout>
